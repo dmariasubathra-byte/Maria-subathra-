@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="FoodieVerse brings your next favorite flavor to life. Explore fresh food, cosmic comfort, and a little everyday magic.">
+  <title>FoodieVerse — Find your flavor universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #11100f;
+      --surface: #191816;
+      --surface-raised: #201e1c;
+      --surface-soft: #25221f;
+      --text: #f7f2eb;
+      --muted: #aaa39a;
+      --line: rgba(255, 255, 255, .09);
+      --orange: #ff8248;
+      --purple: #a989ff;
+      --lime: #c9ef72;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+      --radius: 22px;
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f8f6f1;
+      --surface: #fffefa;
+      --surface-raised: #fff;
+      --surface-soft: #f0ede6;
+      --text: #211d19;
+      --muted: #756d64;
+      --line: rgba(38, 31, 24, .12);
+      --orange: #ea642a;
+      --purple: #7655ce;
+      --lime: #799b2d;
+      --shadow: 0 24px 70px rgba(70, 53, 35, .1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.55;
+      transition: background .3s ease, color .3s ease;
+    }
+    body, button, input, textarea { font-family: "DM Sans", sans-serif; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--lime);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 12px currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; letter-spacing: -.045em; }
+    .section { padding: 104px 0; }
+    .section-heading { max-width: 650px; margin-bottom: 36px; }
+    .section-heading h2 { margin: 12px 0 12px; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.04; }
+    .section-heading p { max-width: 530px; margin-bottom: 0; color: var(--muted); }
+
+    .topbar {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(18px);
+    }
+    .nav {
+      display: flex;
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: "Space Grotesk", sans-serif; font-size: 1.24rem; font-weight: 700; letter-spacing: -.06em; white-space: nowrap; }
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(140deg, var(--orange), #ffbd60);
+      color: #20140e;
+      font-size: 1.1rem;
+      box-shadow: 0 0 22px color-mix(in srgb, var(--orange) 35%, transparent);
+    }
+    .brand span:last-child span { color: var(--orange); }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 32px); color: var(--muted); font-size: .88rem; font-weight: 600; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-button, .cart-button {
+      display: inline-flex;
+      min-width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .icon-button:hover, .cart-button:hover { transform: translateY(-2px); border-color: var(--orange); }
+    .cart-button { padding: 0 13px; font-size: .87rem; font-weight: 700; }
+    .cart-count { display: grid; width: 21px; height: 21px; place-items: center; border-radius: 50%; background: var(--orange); color: #21140f; font-size: .72rem; }
+    .mobile-menu { display: none; }
+
+    .hero { position: relative; overflow: hidden; padding: 66px 0 82px; }
+    .hero::before, .hero::after { position: absolute; z-index: -1; content: ""; pointer-events: none; filter: blur(2px); }
+    .hero::before { top: -190px; right: -120px; width: 530px; height: 530px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--purple) 18%, transparent), transparent 68%); }
+    .hero::after { bottom: -240px; left: -180px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--orange) 13%, transparent), transparent 68%); }
+    .hero-grid { display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: 52px; }
+    .hero-copy { position: relative; z-index: 1; }
+    .hero-copy h1 { max-width: 680px; margin: 18px 0 20px; font-size: clamp(3.3rem, 7.7vw, 6.7rem); line-height: .96; }
+    .gradient-text { background: linear-gradient(100deg, var(--orange), #ffbb70 48%, var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy > p { max-width: 510px; margin-bottom: 27px; color: var(--muted); font-size: 1.05rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .button {
+      display: inline-flex;
+      min-height: 49px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 19px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--orange);
+      color: #21130d;
+      cursor: pointer;
+      font-size: .9rem;
+      font-weight: 700;
+      box-shadow: 0 8px 26px color-mix(in srgb, var(--orange) 22%, transparent);
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 12px 32px color-mix(in srgb, var(--orange) 34%, transparent); filter: brightness(1.05); }
+    .button-secondary { border: 1px solid var(--line); background: var(--surface); color: var(--text); box-shadow: none; }
+    .button-secondary:hover { border-color: var(--purple); box-shadow: 0 8px 25px color-mix(in srgb, var(--purple) 15%, transparent); }
+    .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 36px; color: var(--muted); font-size: .83rem; }
+    .avatar-stack { display: flex; padding-left: 4px; }
+    .avatar-stack img { width: 31px; height: 31px; margin-left: -5px; border: 2px solid var(--bg); border-radius: 50%; object-fit: cover; }
+    .hero-art { position: relative; min-height: 500px; }
+    .hero-image { position: absolute; inset: 18px 13px 15px 48px; overflow: hidden; border: 1px solid var(--line); border-radius: 45% 45% 28px 28px; background: var(--surface); box-shadow: var(--shadow); transform: rotate(2deg); }
+    .hero-image img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-image::after { position: absolute; inset: 40% 0 0; content: ""; background: linear-gradient(transparent, rgba(0, 0, 0, .58)); }
+    .floating-card { position: absolute; z-index: 2; display: flex; align-items: center; gap: 11px; padding: 12px 15px; border: 1px solid var(--line); border-radius: 17px; background: color-mix(in srgb, var(--surface) 91%, transparent); box-shadow: var(--shadow); backdrop-filter: blur(12px); animation: float 4s ease-in-out infinite; }
+    .floating-card strong { display: block; font-size: .82rem; }
+    .floating-card small { color: var(--muted); font-size: .72rem; }
+    .float-icon { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 12px; background: color-mix(in srgb, var(--lime) 18%, var(--surface)); }
+    .rating-card { top: 65px; left: 0; }
+    .delivery-card { right: -2px; bottom: 45px; animation-delay: -2s; }
+    .rating-stars { color: #ffc766; letter-spacing: 1px; }
+    .hero-caption { position: absolute; z-index: 2; right: 38px; bottom: 42px; left: 79px; color: #fff; transform: rotate(2deg); }
+    .hero-caption span { display: block; color: rgba(255,255,255,.72); font-size: .8rem; }
+    .hero-caption strong { font-family: "Space Grotesk", sans-serif; font-size: 1.25rem; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+    .stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); padding: 25px 0; }
+    .stat { display: flex; align-items: center; justify-content: center; gap: 10px; border-right: 1px solid var(--line); }
+    .stat:last-child { border: 0; }
+    .stat strong { font-family: "Space Grotesk", sans-serif; font-size: 1.23rem; }
+    .stat span { color: var(--muted); font-size: .82rem; }
+
+    .menu-section { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--surface) 55%, transparent) 45%, transparent); }
+    .menu-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
+    .search-wrap { position: relative; flex: 1 1 245px; max-width: 340px; }
+    .search-wrap span { position: absolute; top: 50%; left: 14px; color: var(--muted); transform: translateY(-50%); pointer-events: none; }
+    .search-input, .form-input, .form-textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      outline: none;
+      background: var(--surface);
+      color: var(--text);
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .search-input { height: 47px; padding: 0 15px 0 42px; }
+    .search-input:focus, .form-input:focus, .form-textarea:focus { border-color: var(--purple); box-shadow: 0 0 0 3px color-mix(in srgb, var(--purple) 17%, transparent); }
+    .filter-row { display: flex; gap: 9px; overflow-x: auto; padding: 4px 1px 12px; scrollbar-width: thin; }
+    .filter-chip { flex: 0 0 auto; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); cursor: pointer; font-size: .82rem; font-weight: 600; transition: all .2s ease; }
+    .filter-chip:hover { border-color: var(--purple); color: var(--text); }
+    .filter-chip.active { border-color: var(--orange); background: color-mix(in srgb, var(--orange) 13%, var(--surface)); color: var(--orange); }
+    .menu-meta { display: flex; min-height: 35px; align-items: center; justify-content: space-between; color: var(--muted); font-size: .82rem; }
+    .text-button { padding: 5px 0; border: 0; background: transparent; color: var(--purple); cursor: pointer; font-weight: 700; }
+    .food-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .food-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; animation: appear .45s ease both; }
+    .food-card:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--orange) 45%, var(--line)); box-shadow: var(--shadow); }
+    @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .food-photo { position: relative; height: 205px; overflow: hidden; background: var(--surface-soft); }
+    .food-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s ease; }
+    .food-card:hover .food-photo img { transform: scale(1.06); }
+    .food-tag { position: absolute; top: 13px; left: 13px; padding: 6px 10px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; background: rgba(18,16,14,.68); color: #fff; font-size: .69rem; font-weight: 700; backdrop-filter: blur(8px); }
+    .favorite-button { position: absolute; top: 11px; right: 11px; display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; background: rgba(18,16,14,.62); color: #fff; cursor: pointer; font-size: 1.12rem; transition: transform .2s ease, color .2s ease; backdrop-filter: blur(8px); }
+    .favorite-button:hover { transform: scale(1.08); }
+    .favorite-button.is-favorite { color: #ff7894; }
+    .food-content { padding: 17px; }
+    .food-topline { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .food-topline h3 { margin: 0 0 7px; font-size: 1.17rem; letter-spacing: -.035em; }
+    .food-price { color: var(--lime); font-family: "Space Grotesk", sans-serif; font-size: 1.07rem; font-weight: 700; white-space: nowrap; }
+    .food-description { min-height: 42px; margin: 0 0 16px; color: var(--muted); font-size: .82rem; }
+    .food-bottom { display: flex; align-items: center; justify-content: space-between; gap: 9px; }
+    .food-rating { color: var(--muted); font-size: .76rem; }
+    .food-rating span { color: #ffc766; }
+    .add-button { display: inline-flex; min-height: 38px; align-items: center; gap: 7px; padding: 0 12px; border: 1px solid color-mix(in srgb, var(--orange) 55%, var(--line)); border-radius: 11px; background: color-mix(in srgb, var(--orange) 10%, var(--surface)); color: var(--orange); cursor: pointer; font-size: .78rem; font-weight: 700; transition: background .2s ease, transform .2s ease; }
+    .add-button:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--orange) 19%, var(--surface)); }
+    .empty-state { grid-column: 1 / -1; padding: 55px 20px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); text-align: center; }
+
+    .category-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+    .category-card { min-height: 150px; padding: 18px 12px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); cursor: pointer; text-align: center; transition: transform .22s ease, border-color .22s ease, background .22s ease; }
+    .category-card:hover { transform: translateY(-5px); border-color: var(--purple); background: var(--surface-raised); }
+    .category-icon { display: grid; width: 55px; height: 55px; margin: 0 auto 11px; place-items: center; border-radius: 18px; background: color-mix(in srgb, var(--purple) 16%, var(--surface)); font-size: 1.65rem; }
+    .category-card strong { display: block; font-size: .86rem; }
+    .category-card small { color: var(--muted); font-size: .72rem; }
+
+    .recommend { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; min-height: 330px; align-items: center; gap: 20px; padding: 42px; border: 1px solid var(--line); border-radius: 30px; background: radial-gradient(ellipse at 86% 20%, color-mix(in srgb, var(--purple) 20%, transparent), transparent 44%), linear-gradient(120deg, var(--surface), var(--surface-raised)); }
+    .recommend::after { position: absolute; right: -85px; bottom: -170px; width: 350px; height: 350px; border: 1px solid color-mix(in srgb, var(--orange) 24%, transparent); border-radius: 50%; content: ""; }
+    .recommend-copy { position: relative; z-index: 1; }
+    .recommend-copy h2 { max-width: 440px; margin: 12px 0; font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.04; }
+    .recommend-copy p { max-width: 420px; color: var(--muted); }
+    .suggestion-result { min-height: 20px; margin-top: 14px; color: var(--lime); font-size: .86rem; font-weight: 700; }
+    .recommend-art { position: relative; z-index: 1; height: 245px; }
+    .recommend-art img { width: 100%; height: 100%; border: 1px solid var(--line); border-radius: 22px; object-fit: cover; box-shadow: var(--shadow); transform: rotate(2deg); }
+
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 65px; }
+    .about-photo { position: relative; height: 440px; }
+    .about-photo img { width: 100%; height: 100%; border-radius: 28px; object-fit: cover; }
+    .about-badge { position: absolute; right: -20px; bottom: 24px; padding: 17px 19px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); box-shadow: var(--shadow); }
+    .about-badge strong { display: block; color: var(--orange); font-family: "Space Grotesk", sans-serif; font-size: 1.5rem; }
+    .about-badge span { color: var(--muted); font-size: .78rem; }
+    .about-copy h2 { margin: 12px 0 18px; font-size: clamp(2.3rem, 4.8vw, 3.8rem); line-height: 1.02; }
+    .about-copy > p { color: var(--muted); }
+    .value-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+    .value-item { display: flex; gap: 10px; align-items: flex-start; font-size: .84rem; }
+    .value-item b { display: block; margin-bottom: 3px; }
+    .value-item span { color: var(--muted); font-size: .77rem; }
+    .value-icon { display: grid; flex: 0 0 36px; height: 36px; place-items: center; border-radius: 12px; background: color-mix(in srgb, var(--lime) 15%, var(--surface)); }
+
+    .contact-section { padding-top: 30px; }
+    .contact-panel { display: grid; grid-template-columns: .85fr 1.15fr; overflow: hidden; border: 1px solid var(--line); border-radius: 28px; background: var(--surface); }
+    .contact-panel > * { min-width: 0; }
+    .contact-info { padding: 42px; background: radial-gradient(circle at 20% 10%, color-mix(in srgb, var(--orange) 14%, transparent), transparent 45%), var(--surface-raised); }
+    .contact-info h2 { margin: 12px 0; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.04; }
+    .contact-info > p { color: var(--muted); }
+    .contact-detail { display: flex; align-items: center; gap: 12px; margin-top: 21px; font-size: .87rem; }
+    .contact-detail span:first-child { display: grid; width: 39px; height: 39px; place-items: center; border-radius: 13px; background: var(--surface); }
+    .contact-form { display: grid; gap: 14px; padding: 42px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .form-field label { display: block; margin: 0 0 7px; font-size: .79rem; font-weight: 700; }
+    .form-input { height: 45px; padding: 0 13px; }
+    .form-textarea { min-height: 110px; padding: 12px 13px; resize: vertical; }
+    .form-input::placeholder, .form-textarea::placeholder { color: color-mix(in srgb, var(--muted) 75%, transparent); }
+    .form-status { min-height: 20px; margin: 0; color: var(--lime); font-size: .84rem; }
+
+    footer { padding: 25px 0; border-top: 1px solid var(--line); }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; color: var(--muted); font-size: .78rem; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a:hover { color: var(--text); }
+
+    .cart-overlay { position: fixed; z-index: 40; inset: 0; overflow: hidden; visibility: hidden; background: rgba(0,0,0,.5); opacity: 0; transition: opacity .25s ease, visibility .25s ease; }
+    .cart-overlay.open { visibility: visible; opacity: 1; }
+    .cart-panel { position: absolute; top: 0; right: 0; display: flex; width: min(440px, 100%); height: 100%; flex-direction: column; padding: 23px; background: var(--bg); box-shadow: var(--shadow); transform: translateX(100%); transition: transform .3s ease; }
+    .cart-overlay.open .cart-panel { transform: translateX(0); }
+    .cart-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .cart-header h2 { margin: 0; font-size: 1.55rem; }
+    .cart-items { flex: 1; overflow-y: auto; padding: 10px 0; }
+    .cart-empty { display: grid; height: 100%; place-content: center; color: var(--muted); text-align: center; }
+    .cart-item { display: grid; grid-template-columns: 66px 1fr auto; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .cart-item img { width: 66px; height: 66px; border-radius: 13px; object-fit: cover; }
+    .cart-item h3 { margin: 0 0 4px; font-size: .91rem; letter-spacing: -.02em; }
+    .cart-item-price { color: var(--lime); font-size: .8rem; font-weight: 700; }
+    .quantity-control { display: flex; align-items: center; gap: 8px; margin-top: 7px; }
+    .quantity-control button { display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer; }
+    .remove-button { border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: .75rem; }
+    .cart-footer { padding-top: 15px; border-top: 1px solid var(--line); }
+    .cart-total { display: flex; justify-content: space-between; margin-bottom: 16px; font-weight: 700; }
+    .cart-footer .button { width: 100%; }
+    .toast { position: fixed; z-index: 60; right: 22px; bottom: 22px; padding: 12px 17px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-raised); box-shadow: var(--shadow); opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .2s ease, transform .2s ease; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .hero-grid { gap: 25px; }
+      .hero-art { min-height: 430px; }
+      .food-grid { grid-template-columns: repeat(2, 1fr); }
+      .category-grid { grid-template-columns: repeat(3, 1fr); }
+      .about-grid { gap: 38px; }
+      .contact-info, .contact-form { padding: 30px; }
+      .nav-links { gap: 15px; font-size: .8rem; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 32px, 520px); }
+      .section { padding: 76px 0; }
+      .nav { min-height: 68px; }
+      .nav-links { position: absolute; top: 68px; right: 0; left: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 7px 20px 14px; border-bottom: 1px solid var(--line); background: var(--bg); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 4px; border-bottom: 1px solid var(--line); }
+      .mobile-menu { display: inline-flex; }
+      .nav-actions { gap: 7px; }
+      .cart-button { min-width: 42px; padding: 0 9px; }
+      .cart-label { display: none; }
+      .hero { padding: 50px 0 58px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-copy h1 { max-width: 490px; font-size: clamp(3.1rem, 14vw, 5rem); }
+      .hero-copy > p { font-size: .96rem; }
+      .hero-art { width: min(100%, 440px); min-height: 380px; margin: 0 auto; }
+      .hero-image { inset: 14px 14px 12px 32px; }
+      .rating-card { top: 43px; }
+      .delivery-card { right: 0; bottom: 28px; }
+      .hero-caption { right: 32px; bottom: 31px; left: 55px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 0; }
+      .stat { justify-content: flex-start; padding: 12px 7px; border-right: 0; }
+      .stat:nth-child(odd) { border-right: 1px solid var(--line); }
+      .food-grid { gap: 12px; }
+      .food-photo { height: 155px; }
+      .food-content { padding: 12px; }
+      .food-topline h3 { font-size: 1rem; }
+      .food-price { font-size: .92rem; }
+      .food-description { min-height: 58px; font-size: .76rem; }
+      .food-rating { display: none; }
+      .category-grid { grid-template-columns: repeat(3, 1fr); gap: 9px; }
+      .category-card { min-height: 126px; padding: 13px 6px; }
+      .category-icon { width: 47px; height: 47px; font-size: 1.4rem; }
+      .recommend { grid-template-columns: 1fr; gap: 18px; padding: 25px; }
+      .recommend-art { height: 190px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-photo { height: 320px; margin-right: 13px; }
+      .about-badge { right: -10px; }
+      .contact-panel { grid-template-columns: 1fr; }
+      .contact-info, .contact-form { padding: 26px; }
+      .footer-row { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 390px) {
+      .brand { font-size: 1.08rem; }
+      .brand-mark { width: 31px; height: 31px; }
+      .nav { gap: 4px; }
+      .nav-actions { flex-shrink: 0; gap: 2px; }
+      .icon-button { min-width: 37px; height: 39px; }
+      .cart-button { min-width: 39px; height: 39px; gap: 4px; padding: 0 4px; }
+      .food-grid { grid-template-columns: 1fr; }
+      .food-photo { height: 205px; }
+      @media (max-width: 320px) {
+        .brand > span:last-child { display: none; }
+      }
+      .food-description { min-height: 0; }
+      .food-rating { display: block; }
+      .category-card { min-height: 116px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="FoodieVerse home"><span class="brand-mark">✦</span><span>Foodie<span>Verse</span></span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#menu">Explore menu</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About us</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Switch to light theme" title="Toggle color theme">☼</button>
+        <button class="cart-button" id="openCart" type="button" aria-label="Open shopping cart"><span>🛒</span><span class="cart-label">Cart</span><span class="cart-count" id="cartCount">0</span></button>
+        <button class="icon-button mobile-menu" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid container">
+        <div class="hero-copy">
+          <span class="eyebrow">Good food, different universe</span>
+          <h1>Your next favorite is <span class="gradient-text">out there.</span></h1>
+          <p>Meet the flavors you didn’t know you were looking for. Fresh-made comfort, a little cosmic creativity, and seriously good bites—delivered to your door.</p>
+          <div class="hero-actions">
+            <a class="button" href="#menu">Explore the menu <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#categories">Find your craving</a>
+          </div>
+          <div class="hero-note">
+            <div class="avatar-stack" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=64&amp;h=64&amp;q=80" alt="">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=64&amp;h=64&amp;q=80" alt="">
+              <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&amp;fit=crop&amp;w=64&amp;h=64&amp;q=80" alt="">
+            </div>
+            <span>Loved by <strong>2,400+</strong> hungry humans</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Freshly prepared colorful food">
+          <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=1000&amp;h=1200&amp;q=88" alt="Colorful fresh salad bowl with vegetables and greens">
+          </div>
+          <div class="floating-card rating-card"><span class="float-icon">⭐</span><span><strong>4.9 / 5.0</strong><small class="rating-stars">★★★★★ &nbsp; flavor rating</small></span></div>
+          <div class="floating-card delivery-card"><span class="float-icon">⚡</span><span><strong>Fast to your door</strong><small>Freshness, on its way</small></span></div>
+          <div class="hero-caption"><span>Fresh picks from the kitchen</span><strong>Eat well. Feel stellar.</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="FoodieVerse highlights">
+      <div class="stats-grid container">
+        <div class="stat"><strong>30 min</strong><span>average delivery</span></div>
+        <div class="stat"><strong>100%</strong><span>fresh ingredients</span></div>
+        <div class="stat"><strong>4.9 ★</strong><span>happy taste buds</span></div>
+        <div class="stat"><strong>Good vibes</strong><span>included for free</span></div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">The flavor galaxy</span>
+          <h2>Find your new <span class="gradient-text">usual.</span></h2>
+          <p>Big comfort, bright ingredients, and a few delicious surprises. Pick a favorite—or let one find you.</p>
+        </div>
+        <div class="menu-toolbar">
+          <label class="search-wrap"><span aria-hidden="true">⌕</span><input class="search-input" id="searchInput" type="search" placeholder="Search dishes..." aria-label="Search food menu"></label>
+          <button class="button button-secondary" type="button" id="favoritesFilter" aria-pressed="false">♡ Favorites <span id="favoriteCount">0</span></button>
+        </div>
+        <div class="filter-row" id="filterRow" aria-label="Filter menu by category"></div>
+        <div class="menu-meta"><span id="resultCount" aria-live="polite"></span><button class="text-button" type="button" id="clearFilters">Clear filters</button></div>
+        <div class="food-grid" id="foodGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">A craving for every orbit</span>
+          <h2>Pick your <span class="gradient-text">planet.</span></h2>
+          <p>From garden-fresh greens to late-night sweet treats, there’s a whole universe of good stuff to explore.</p>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="recommend">
+      <div class="container">
+        <div class="recommend">
+          <div class="recommend-copy">
+            <span class="eyebrow">A tiny nudge from the universe</span>
+            <h2>Can’t decide? Let the stars pick.</h2>
+            <p>Our very serious, extremely scientific taste algorithm has a suggestion for you.</p>
+            <button class="button" type="button" id="surpriseButton">Surprise me <span aria-hidden="true">✦</span></button>
+            <div class="suggestion-result" id="suggestionResult" aria-live="polite"></div>
+          </div>
+          <div class="recommend-art"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&amp;fit=crop&amp;w=1000&amp;h=600&amp;q=85" alt="Fresh colorful bowl of vegetables, grains, and greens"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-photo">
+          <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&amp;fit=crop&amp;w=900&amp;h=1100&amp;q=85" alt="Chef preparing fresh food in a bright kitchen">
+          <div class="about-badge"><strong>Made with ✦</strong><span>real ingredients &amp; real joy</span></div>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">A little about our universe</span>
+          <h2>Real food. <span class="gradient-text">Out-of-this-world</span> good mood.</h2>
+          <p>FoodieVerse started with one big idea: everyday food should feel like something to look forward to. So we pair familiar favorites with fresh ingredients and playful little twists.</p>
+          <p>Everything is made to order by people who love good food as much as you do. No mystery, no fuss—just a little more joy in every bite.</p>
+          <div class="value-list">
+            <div class="value-item"><span class="value-icon">🌱</span><div><b>Fresh, always</b><span>Thoughtful ingredients, prepped daily.</span></div></div>
+            <div class="value-item"><span class="value-icon">🧑‍🍳</span><div><b>Made with care</b><span>Real hands behind every happy meal.</span></div></div>
+            <div class="value-item"><span class="value-icon">♻️</span><div><b>Kind to the planet</b><span>Less waste, better choices.</span></div></div>
+            <div class="value-item"><span class="value-icon">💫</span><div><b>Good energy</b><span>Because food should feel good, too.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div class="contact-info">
+            <span class="eyebrow">Say hello, place an order</span>
+            <h2>Let’s make your day <span class="gradient-text">delicious.</span></h2>
+            <p>Questions, a special request, or just want to tell us what you loved? Our crew is listening.</p>
+            <div class="contact-detail"><span>✉️</span><span>hello@foodieverse.example</span></div>
+            <div class="contact-detail"><span>📍</span><span>Making taste buds happy, everywhere</span></div>
+            <div class="contact-detail"><span>🕘</span><span>Every day, 11:00 AM – 10:00 PM</span></div>
+          </div>
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <div class="form-field"><label for="customerName">Your name</label><input class="form-input" id="customerName" name="name" autocomplete="name" placeholder="Alex Rivera" required minlength="2"></div>
+              <div class="form-field"><label for="customerEmail">Email address</label><input class="form-input" id="customerEmail" name="email" type="email" autocomplete="email" placeholder="alex@example.com" required></div>
+            </div>
+            <div class="form-field"><label for="orderType">What can we help with?</label><select class="form-input" id="orderType" name="topic" required><option value="" disabled selected>Choose one</option><option>Place an order</option><option>Ask a question</option><option>Share feedback</option></select></div>
+            <div class="form-field"><label for="message">Your message</label><textarea class="form-textarea" id="message" name="message" placeholder="Tell us what you’re craving..." required minlength="8"></textarea></div>
+            <button class="button" type="submit">Send your message <span aria-hidden="true">↗</span></button>
+            <p class="form-status" id="formStatus" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-row container">
+      <a class="brand" href="#home"><span class="brand-mark">✦</span><span>Foodie<span>Verse</span></span></a>
+      <span>© <span id="year"></span> FoodieVerse. Made for hungry humans.</span>
+      <div class="footer-links"><a href="#menu">Menu</a><a href="#about">Our story</a><a href="#contact">Get in touch</a></div>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay" aria-hidden="true">
+    <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="cart-header"><h2 id="cartTitle">Your basket <span aria-hidden="true">🛒</span></h2><button class="icon-button" id="closeCart" type="button" aria-label="Close shopping cart">✕</button></div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer"><div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div><button class="button" type="button" id="checkoutButton">Continue to checkout <span aria-hidden="true">→</span></button></div>
+    </aside>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Add a new dish here, then give it a category that appears in the categories list.
+    const foods = [
+      { id: "garden-glow-bowl", name: "Garden Glow Bowl", category: "Veg", price: 12.50, rating: "4.9", description: "Avocado, crisp greens, sweet potato & lemon tahini.", image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&h=500&q=82" },
+      { id: "ember-burger", name: "Ember Smash Burger", category: "Burgers", price: 14.00, rating: "4.8", description: "Double-seared patty, melty cheddar & smoky house sauce.", image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&h=500&q=82" },
+      { id: "solar-slice", name: "Solar Slice Pizza", category: "Pizza", price: 15.50, rating: "4.9", description: "Wood-fired crust, slow tomato, basil & bubbling mozzarella.", image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&h=500&q=82" },
+      { id: "miso-meteor", name: "Miso Meteor Ramen", category: "Non-Veg", price: 16.00, rating: "4.9", description: "Silky miso broth, noodles, jammy egg & chili crunch.", image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=700&h=500&q=82" },
+      { id: "berry-moon-cheesecake", name: "Berry Moon Cheesecake", category: "Desserts", price: 8.00, rating: "4.8", description: "Creamy vanilla cheesecake with a bright berry swirl.", image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=700&h=500&q=82" },
+      { id: "stardust-lemonade", name: "Stardust Lemonade", category: "Drinks", price: 5.50, rating: "4.7", description: "Fresh lemon, wild blueberry & a little sparkle.", image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&h=500&q=82" },
+      { id: "dragonfruit-orbit-bowl", name: "Dragonfruit Orbit Bowl", category: "Bowls", price: 13.50, rating: "5.0", description: "Dragonfruit, mango, crunchy granola & coconut cloud.", image: "https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=700&h=500&q=82" },
+      { id: "cosmic-crunch-tacos", name: "Cosmic Crunch Tacos", category: "Non-Veg", price: 13.00, rating: "4.8", description: "Crispy fish, zingy slaw, lime crema & warm corn tortillas.", image: "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=700&h=500&q=82" },
+      { id: "moon-mochi", name: "Moonbeam Mochi", category: "Desserts", price: 7.50, rating: "4.9", description: "Soft vanilla mochi with seasonal fruit and toasted sesame.", image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&h=500&q=82" },
+      { id: "lime-light-spritz", name: "Lime Light Spritz", category: "Drinks", price: 6.00, rating: "4.7", description: "Sparkling lime, cucumber & garden mint. Zero proof, all joy.", image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&h=500&q=82" },
+      { id: "purple-comet-pizza", name: "Purple Comet Pizza", category: "Pizza", price: 17.00, rating: "4.9", description: "Roasted mushrooms, whipped ricotta, herbs & hot honey.", image: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=700&h=500&q=82" },
+      { id: "green-galaxy-wrap", name: "Green Galaxy Wrap", category: "Veg", price: 11.50, rating: "4.8", description: "Falafel, crunchy greens, pickled onion & herby yogurt.", image: "https://images.unsplash.com/photo-1540914124281-342587941389?auto=format&fit=crop&w=700&h=500&q=82" }
+    ];
+
+    const categories = [
+      { name: "All", icon: "✨", note: "The whole universe" },
+      { name: "Veg", icon: "🥑", note: "Garden goodness" },
+      { name: "Non-Veg", icon: "🍗", note: "Hearty favorites" },
+      { name: "Pizza", icon: "🍕", note: "Cheesy orbit" },
+      { name: "Burgers", icon: "🍔", note: "Stacked & stellar" },
+      { name: "Desserts", icon: "🍰", note: "Sweet escapes" },
+      { name: "Drinks", icon: "🥤", note: "Sip something bright" },
+      { name: "Bowls", icon: "🥣", note: "Fresh, feel-good bowls" }
+    ];
+
+    const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+    const foodGrid = document.getElementById("foodGrid");
+    const filterRow = document.getElementById("filterRow");
+    const categoryGrid = document.getElementById("categoryGrid");
+    const searchInput = document.getElementById("searchInput");
+    const cartOverlay = document.getElementById("cartOverlay");
+    const cartItemsElement = document.getElementById("cartItems");
+    const toast = document.getElementById("toast");
+    let activeCategory = "All";
+    let showFavoritesOnly = false;
+    let favorites = readStored("foodieverse-favorites", []);
+    let cart = readStored("foodieverse-cart", {});
+    let toastTimer;
+
+    function readStored(key, fallback) {
+      try {
+        const stored = JSON.parse(localStorage.getItem(key));
+        return stored ?? fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveStored(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        showToast("Your browser couldn't save this change.");
+      }
+    }
+
+    function renderFilters() {
+      filterRow.innerHTML = categories.map(category => `
+        <button class="filter-chip${activeCategory === category.name ? " active" : ""}" type="button" data-category="${category.name}" aria-pressed="${activeCategory === category.name}">
+          ${category.icon} ${category.name}
+        </button>
+      `).join("");
+    }
+
+    function renderCategories() {
+      categoryGrid.innerHTML = categories.filter(category => category.name !== "All").map(category => {
+        const count = foods.filter(food => food.category === category.name).length;
+        return `<button class="category-card" type="button" data-category="${category.name}" aria-label="Explore ${category.name}">
+          <span class="category-icon">${category.icon}</span><strong>${category.name}</strong><small>${count} delicious pick${count === 1 ? "" : "s"}</small>
+        </button>`;
+      }).join("");
+    }
+
+    function renderFoods() {
+      const query = searchInput.value.trim().toLowerCase();
+      const matches = foods.filter(food => {
+        const matchesCategory = activeCategory === "All" || food.category === activeCategory;
+        const matchesSearch = `${food.name} ${food.description} ${food.category}`.toLowerCase().includes(query);
+        const matchesFavorites = !showFavoritesOnly || favorites.includes(food.id);
+        return matchesCategory && matchesSearch && matchesFavorites;
+      });
+      document.getElementById("resultCount").textContent = `${matches.length} ${matches.length === 1 ? "dish" : "dishes"} to explore`;
+      if (!matches.length) {
+        foodGrid.innerHTML = `<div class="empty-state"><div style="font-size:2rem;margin-bottom:8px">🪐</div><strong>No dishes found in this orbit.</strong><br><span>Try another search or clear your filters.</span></div>`;
+        return;
+      }
+      foodGrid.innerHTML = matches.map((food, index) => `
+        <article class="food-card" style="animation-delay:${Math.min(index, 5) * 45}ms">
+          <div class="food-photo">
+            <img src="${food.image}" alt="${food.name}" loading="lazy">
+            <span class="food-tag">${food.category}</span>
+            <button class="favorite-button${favorites.includes(food.id) ? " is-favorite" : ""}" type="button" data-favorite="${food.id}" aria-label="${favorites.includes(food.id) ? "Remove " + food.name + " from" : "Add " + food.name + " to"} favorites" aria-pressed="${favorites.includes(food.id)}">${favorites.includes(food.id) ? "♥" : "♡"}</button>
+          </div>
+          <div class="food-content">
+            <div class="food-topline"><h3>${food.name}</h3><span class="food-price">${currency.format(food.price)}</span></div>
+            <p class="food-description">${food.description}</p>
+            <div class="food-bottom"><span class="food-rating"><span>★</span> ${food.rating} &nbsp; · &nbsp; Made fresh</span><button class="add-button" type="button" data-add="${food.id}"><span aria-hidden="true">＋</span> Add to cart</button></div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function updateFavoriteControls() {
+      document.getElementById("favoriteCount").textContent = favorites.length;
+      const button = document.getElementById("favoritesFilter");
+      button.setAttribute("aria-pressed", String(showFavoritesOnly));
+      button.innerHTML = `${showFavoritesOnly ? "♥" : "♡"} Favorites <span id="favoriteCount">${favorites.length}</span>`;
+    }
+
+    function updateCart() {
+      const entries = Object.entries(cart).filter(([id, quantity]) => foods.some(food => food.id === id) && Number.isInteger(quantity) && quantity > 0);
+      cart = Object.fromEntries(entries);
+      const count = entries.reduce((sum, [, quantity]) => sum + quantity, 0);
+      const total = entries.reduce((sum, [id, quantity]) => sum + foods.find(food => food.id === id).price * quantity, 0);
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = currency.format(total);
+      saveStored("foodieverse-cart", cart);
+      if (!entries.length) {
+        cartItemsElement.innerHTML = `<div class="cart-empty"><div style="font-size:2.5rem;margin-bottom:10px">🍜</div><strong>Your basket is waiting.</strong><br><span>Find a new favorite to get started.</span></div>`;
+        return;
+      }
+      cartItemsElement.innerHTML = entries.map(([id, quantity]) => {
+        const food = foods.find(item => item.id === id);
+        return `<div class="cart-item">
+          <img src="${food.image}" alt="">
+          <div><h3>${food.name}</h3><span class="cart-item-price">${currency.format(food.price * quantity)}</span>
+            <div class="quantity-control"><button type="button" data-quantity="${id}" data-change="-1" aria-label="Decrease ${food.name} quantity">−</button><span>${quantity}</span><button type="button" data-quantity="${id}" data-change="1" aria-label="Increase ${food.name} quantity">+</button></div>
+          </div>
+          <button class="remove-button" type="button" data-remove="${id}" aria-label="Remove ${food.name} from cart">Remove</button>
+        </div>`;
+      }).join("");
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
+    }
+
+    function setCategory(category) {
+      activeCategory = categories.some(item => item.name === category) ? category : "All";
+      renderFilters();
+      renderFoods();
+      document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openCart() {
+      cartOverlay.classList.add("open");
+      cartOverlay.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      document.getElementById("closeCart").focus();
+    }
+
+    function closeCart() {
+      cartOverlay.classList.remove("open");
+      cartOverlay.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      document.getElementById("openCart").focus();
+    }
+
+    renderFilters();
+    renderCategories();
+    renderFoods();
+    updateFavoriteControls();
+    updateCart();
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    filterRow.addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (button) {
+        activeCategory = button.dataset.category;
+        renderFilters();
+        renderFoods();
+      }
+    });
+
+    categoryGrid.addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (button) setCategory(button.dataset.category);
+    });
+
+    searchInput.addEventListener("input", renderFoods);
+
+    document.getElementById("clearFilters").addEventListener("click", () => {
+      activeCategory = "All";
+      showFavoritesOnly = false;
+      searchInput.value = "";
+      renderFilters();
+      updateFavoriteControls();
+      renderFoods();
+    });
+
+    document.getElementById("favoritesFilter").addEventListener("click", () => {
+      showFavoritesOnly = !showFavoritesOnly;
+      updateFavoriteControls();
+      renderFoods();
+    });
+
+    foodGrid.addEventListener("click", event => {
+      const addButton = event.target.closest("[data-add]");
+      const favoriteButton = event.target.closest("[data-favorite]");
+      if (addButton) {
+        const id = addButton.dataset.add;
+        cart[id] = (cart[id] || 0) + 1;
+        updateCart();
+        showToast(`${foods.find(food => food.id === id).name} added to your basket`);
+      }
+      if (favoriteButton) {
+        const id = favoriteButton.dataset.favorite;
+        favorites = favorites.includes(id) ? favorites.filter(item => item !== id) : [...favorites, id];
+        saveStored("foodieverse-favorites", favorites);
+        updateFavoriteControls();
+        renderFoods();
+      }
+    });
+
+    cartItemsElement.addEventListener("click", event => {
+      const quantityButton = event.target.closest("[data-quantity]");
+      const removeButton = event.target.closest("[data-remove]");
+      if (quantityButton) {
+        const id = quantityButton.dataset.quantity;
+        cart[id] = (cart[id] || 0) + Number(quantityButton.dataset.change);
+        if (cart[id] <= 0) delete cart[id];
+        updateCart();
+      }
+      if (removeButton) {
+        delete cart[removeButton.dataset.remove];
+        updateCart();
+      }
+    });
+
+    document.getElementById("openCart").addEventListener("click", openCart);
+    document.getElementById("closeCart").addEventListener("click", closeCart);
+    cartOverlay.addEventListener("click", event => {
+      if (event.target === cartOverlay) closeCart();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && cartOverlay.classList.contains("open")) closeCart();
+    });
+
+    document.getElementById("checkoutButton").addEventListener("click", () => {
+      if (!Object.keys(cart).length) {
+        showToast("Your basket is empty—add a tasty pick first.");
+        return;
+      }
+      document.getElementById("orderType").value = "Place an order";
+      closeCart();
+      document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("customerName").focus({ preventScroll: true });
+      showToast("Your basket is ready! Leave your details to place the order.");
+    });
+
+    document.getElementById("surpriseButton").addEventListener("click", () => {
+      const food = foods[Math.floor(Math.random() * foods.length)];
+      const result = document.getElementById("suggestionResult");
+      result.textContent = `Today's cosmic pick: ${food.name} — ${currency.format(food.price)}`;
+      setCategory(food.category);
+      setTimeout(() => {
+        const card = [...foodGrid.querySelectorAll(".food-card")].find(item => item.querySelector("h3").textContent === food.name);
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 350);
+    });
+
+    const themeToggle = document.getElementById("themeToggle");
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      themeToggle.textContent = theme === "dark" ? "☼" : "☾";
+      themeToggle.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+      document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#11100f" : "#f8f6f1";
+      saveStored("foodieverse-theme", theme);
+    }
+    setTheme(readStored("foodieverse-theme", "dark") === "light" ? "light" : "dark");
+    themeToggle.addEventListener("click", () => {
+      setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    });
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!expanded));
+      menuToggle.setAttribute("aria-label", expanded ? "Open navigation menu" : "Close navigation menu");
+      navLinks.classList.toggle("open", !expanded);
+    });
+    navLinks.addEventListener("click", event => {
+      if (event.target.closest("a")) {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+      }
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const status = document.getElementById("formStatus");
+      if (!form.reportValidity()) {
+        status.textContent = "Please check the highlighted fields and try again.";
+        return;
+      }
+      const name = document.getElementById("customerName").value.trim();
+      status.textContent = `Thanks, ${name}! Your message is ready for our crew.`;
+      form.reset();
+    });
+  </script>
+</body>
+</html>
